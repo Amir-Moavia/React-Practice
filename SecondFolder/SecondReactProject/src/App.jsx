@@ -1,32 +1,55 @@
 
-import './App.css'
+import { useState } from 'react';
+import './App.css';
 
 function App() {
 
- 
+  const [value, setCounter] = useState(0);
+  const [message, setMessage] = useState('');
 
-  let Value = 0;
+  const addValue = () => {
 
-  const addValue = () =>{
-    Value++;
-    console.log(Value);
-  }
-  
-  const removeValue = () =>{
-    Value--;
-    console.log(Value);
-  }
+    if (value < 20) {
+      setCounter(value + 1);
+      setMessage('');
+    } 
+    else {
+      setMessage("Please don't exceed 20");
+    }
+
+  };
+
+  const removeValue = () => {
+
+    if (value > 0) {
+      setCounter(value - 1);
+      setMessage('');
+    } 
+    else {
+      setMessage("Please don't go below 0");
+    }
+
+  };
 
   return (
     <>
-    <h1>Hello world</h1>
-    <h2>Counter Value: { Value }</h2>
+      <h1>Hello World</h1>
 
-    <button onClick={addValue}>Add Value</button>
-    <br />
-    <button onClick={removeValue}>Remove Value</button>
+      <h2>Counter Value: {value}</h2>
+
+      <button onClick={addValue}>
+        Add Value
+      </button>
+
+      <br />
+
+      <button onClick={removeValue}>
+        Remove Value
+      </button>
+
+      <p>{message}</p>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
